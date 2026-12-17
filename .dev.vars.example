@@ -1,0 +1,3 @@
+# Copie para .dev.vars (nunca commite) e preencha com o client secret do
+# app OAuth Hevy. Em produção, use `wrangler secret put HEVY_CLIENT_SECRET`.
+HEVY_CLIENT_SECRET=

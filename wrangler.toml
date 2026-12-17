@@ -1,0 +1,23 @@
+# Coach Check — Cloudflare Worker único (API + frontend estático).
+# O segredo HEVY_CLIENT_SECRET NÃO vai aqui: configure com
+# `wrangler secret put HEVY_CLIENT_SECRET` (ou no painel da hospedagem).
+name = "coach-check"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Frontend estático em ./public; o Worker roda antes nas rotas de API/OAuth
+# e também no HTML/JS/CSS para controlar os headers de cache (HTML sempre
+# revalidado; JS/CSS versionados via ?v= no index.html podem ser imutáveis).
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/oauth/*", "/api/*", "/", "/index.html", "/app.js", "/styles.css"]
+
+# Sessões, state do OAuth e caches. Troque pelo id real do namespace KV.
+[[kv_namespaces]]
+binding = "COACH_CHECK_KV"
+id = "4bf4c0be229b42399044e934af202580"
+
+[vars]
+# Client ID público do app OAuth Hevy (escopos somente leitura).
+HEVY_CLIENT_ID = "4ef6d8ee46c358f9ff94cb55f16b5632"

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach Check — Your training, checked like a coach would</title>
+<meta name="description" content="Coach Check turns your Hevy history into a coach's analysis: muscle imbalances, plateaus, fatigue signals, a skip detector and your year in lifting.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f7bff'/%3E%3Cpath d='M28 52 L44 68 L74 34' stroke='white' stroke-width='11' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- Cache-busting: bump ?v= whenever app.js/styles.css change, so phones
+     never keep running a stale frontend after a deploy. -->
+<link rel="stylesheet" href="styles.css?v=20261217a">
+</head>
+<body>
+<a class="skip-link" href="#insights" data-i18n="skip">Skip to the analysis</a>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#top" aria-label="Coach Check">
+      <span class="mark" aria-hidden="true">✓</span>Coach<em>Check</em>
+    </a>
+    <nav id="mainNav" aria-label="Sections">
+      <a href="#insights" data-i18n="navInsights">Insights</a>
+      <a href="#muscles" data-i18n="navMuscles">Muscles</a>
+      <a href="#plateaus" data-i18n="navPlateaus">Plateaus</a>
+      <a href="#detector" data-i18n="navDetector">Detector</a>
+      <a href="#recap" data-i18n="navRecap">Recap</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+    <span id="headerAuth"></span>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span id="eyebrowText">Hevy Labs · Insight</span></span>
+    <h1 id="heroTitle"></h1>
+    <p class="tagline" id="heroTagline"></p>
+    <div class="hero-actions">
+      <span id="heroAuth"></span>
+      <a class="btn" href="#insights" data-i18n="seeAnalysis">See the analysis ↓</a>
+    </div>
+
+    <div id="statusArea" aria-live="polite"></div>
+    <p class="meta-line" id="metaLine" hidden></p>
+
+    <div class="period" id="periodPicker" role="group" aria-label="Period">
+      <span data-i18n="period">Period</span>
+      <button type="button" data-period="4w" aria-pressed="false"></button>
+      <button type="button" data-period="12w" class="on" aria-pressed="true"></button>
+      <button type="button" data-period="year" aria-pressed="false"></button>
+    </div>
+    <div class="grid g-kpi" id="kpiGrid" aria-busy="true"></div>
+  </div>
+
+  <main id="analysis" aria-busy="true">
+    <!-- ================= INSIGHTS ================= -->
+    <section id="insights">
+      <div class="sec-head"><h2 data-i18n="insightsTitle">Actionable insights</h2><span class="en" data-i18n="insightsEn">what to fix next</span></div>
+      <p class="sec-sub" data-i18n="insightsSub"></p>
+      <div class="grid" id="insightList" style="gap:14px"></div>
+    </section>
+
+    <!-- ================= MUSCLES ================= -->
+    <section id="muscles">
+      <div class="sec-head"><h2 data-i18n="musclesTitle">Muscle balance</h2><span class="en" data-i18n="musclesEn">muscle balance map</span></div>
+      <p class="sec-sub" data-i18n="musclesSub"></p>
+      <div class="grid g-2">
+        <div class="card">
+          <h3 data-i18n="setsVsTarget">Weekly sets × target</h3>
+          <p class="hint" data-i18n="setsHint">Average of the last 4 weeks</p>
+          <div id="muscleBars" style="margin-top:14px"></div>
+          <div class="legend">
+            <span><i style="background:var(--lime)"></i><span data-i18n="legendGood">In the ideal range</span></span>
+            <span><i style="background:var(--amber)"></i><span data-i18n="legendWarn">Below target</span></span>
+            <span><i style="background:var(--red)"></i><span data-i18n="legendBad">Neglected</span></span>
+            <span><i style="background:#e8eef8"></i><span data-i18n="legendTarget">Minimum target</span></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="bodyMapTitle">Body map</h3>
+          <p class="hint" data-i18n="bodyMapHint">Front and back, colored by each group's recent volume.</p>
+          <div class="bodymap" id="bodyMap" style="margin-top:14px"></div>
+          <div class="legend" style="justify-content:center">
+            <span><i style="background:var(--lime)"></i><span data-i18n="legendStrong">Strong</span></span>
+            <span><i style="background:#4d9e57"></i><span data-i18n="legendOk">Ok</span></span>
+            <span><i style="background:var(--amber)"></i><span data-i18n="legendWeak">Weak</span></span>
+            <span><i style="background:var(--red)"></i><span data-i18n="legendMissing">Missing</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLATEAUS + FATIGUE ================= -->
+    <section id="plateaus">
+      <div class="sec-head"><h2 data-i18n="plateausTitle">Plateaus &amp; fatigue</h2><span class="en" data-i18n="plateausEn">plateau &amp; fatigue radar</span></div>
+      <p class="sec-sub" data-i18n="plateausSub"></p>
+      <div class="grid g-3" id="plateauGrid"></div>
+
+      <div class="grid g-2" style="margin-top:16px">
+        <div class="card">
+          <h3 data-i18n="readinessTitle">Readiness to train today</h3>
+          <p class="hint" data-i18n="readinessHint">Estimated from recent volume, frequency and performance drop.</p>
+          <div class="gauge" style="margin-top:16px">
+            <div id="readinessGauge"></div>
+            <div style="flex:1;min-width:200px" id="fatigueSignals"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="weeklyVolumeTitle">Weekly volume (tonnes)</h3>
+          <p class="hint" data-i18n="weeklyVolumeHint">Last 12 weeks — tap a bar to see its volume. Hatched bars = detected deload week.</p>
+          <div class="vol-readout" id="volumeReadout" aria-live="polite"></div>
+          <div class="volbars" id="volumeBars" role="group" aria-label="Weekly volume"></div>
+          <div class="weeks" style="margin-top:8px">
+            <span data-i18n="weeksAgo">12 weeks ago</span><span data-i18n="thisWeek">this week</span>
+          </div>
+          <div class="legend vol-legend" id="volumeLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DETECTOR ================= -->
+    <section id="detector">
+      <div class="sec-head"><h2 data-i18n="detectorTitle">Skip detector</h2><span class="en" data-i18n="detectorEn">the skip detector — no mercy</span></div>
+      <p class="sec-sub" data-i18n="detectorSub"></p>
+      <div class="grid g-2">
+        <div class="card roast" id="detectorCard"></div>
+        <div class="card">
+          <h3 data-i18n="suspectsTitle">The suspects</h3>
+          <p class="hint" data-i18n="suspectsHint">Last real session per group — direct work counts in full and compound lifts count too: 4+ direct sets, or 6+ sets as a secondary muscle.</p>
+          <div id="suspectList" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEXT SESSION ================= -->
+    <section id="next">
+      <div class="sec-head"><h2 data-i18n="nextTitle">Your next session, adjusted</h2><span class="en" data-i18n="nextEn">next session, coach-approved</span></div>
+      <p class="sec-sub" data-i18n="nextSub"></p>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+          <div>
+            <h3 style="font-size:1.2rem" id="nextSessionTitle"></h3>
+            <p class="hint" id="nextSessionSubtitle"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="copySession"></button>
+        </div>
+        <ul class="session" id="nextSession" style="margin-top:10px"></ul>
+      </div>
+    </section>
+
+    <!-- ================= RECAP ================= -->
+    <section id="recap">
+      <div class="sec-head"><h2 data-i18n="recapTitle">Year recap</h2><span class="en" data-i18n="recapEn">your year in lifting</span></div>
+      <p class="sec-sub" data-i18n="recapSub"></p>
+      <div class="recap-hero">
+        <div>
+          <div class="bigstat" id="recapStats"></div>
+          <div class="card" style="margin-top:16px">
+            <h3 id="heatmapTitle"></h3>
+            <p class="hint" data-i18n="heatmapHint">Each square is a day. The brighter, the bigger the volume.</p>
+            <div class="heatmap-wrap" id="heatmapWrap">
+              <div class="heatmap-months" id="heatmapMonths" aria-hidden="true"></div>
+              <div class="heatmap" id="heatmap" role="img" aria-label=""></div>
+            </div>
+            <div class="legend heat-legend" id="heatmapLegend"></div>
+          </div>
+        </div>
+        <div>
+          <div class="share-card" id="shareCard"></div>
+          <div class="share-actions">
+            <button type="button" class="btn btn-lime" id="downloadCard"></button>
+            <button type="button" class="btn" id="copyCaption"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footerText"></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=20261217a" defer></script>
+</body>
+</html>
