@@ -227,6 +227,7 @@ section{padding-top:52px;scroll-margin-top:76px}
 
 footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.86rem}
 footer b{color:var(--muted)}
+footer a{color:#6aa6ff;text-decoration:underline;text-underline-offset:3px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:120;background:#eaf2ff;color:#0b1526;
   font-weight:700;font-size:.9rem;padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);transition:.3s;opacity:0;

@@ -84,6 +84,7 @@ no build step, no frontend dependencies.
 coach-check/
 ├── public/            # static frontend (served by the Worker)
 │   ├── index.html     # page structure / sections
+│   ├── privacy.html   # privacy policy (EN + PT summary)
 │   ├── styles.css     # dark athletic theme, responsive
 │   └── app.js         # EN/PT i18n, API calls, rendering, share-card canvas
 ├── src/               # Worker backend: OAuth, Hevy API client, analysis
@@ -135,6 +136,9 @@ Cloudflare account → KV namespace → secret → `npm run deploy` → point th
 Hevy app's redirect URI at `https://<your-worker>.workers.dev/oauth/callback`.
 
 ## Privacy
+
+Full policy: **[coach-check.coachcheck.workers.dev/privacy.html](https://coach-check.coachcheck.workers.dev/privacy.html)**
+(source: [`public/privacy.html`](public/privacy.html)).
 
 - **Read-only OAuth.** Coach Check requests read-only scopes: it can see your
   workouts, and it can never create, edit or delete anything in your Hevy

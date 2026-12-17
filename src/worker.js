@@ -1,7 +1,7 @@
 // Coach Check — Cloudflare Worker: OAuth Hevy (somente leitura) + API JSON.
 // Frontend estático fica em ./public via binding ASSETS; este Worker
-// intercepta /oauth/*, /api/* e também /, /index.html, /app.js e
-// /styles.css (run_worker_first no wrangler.toml) para servir os assets
+// intercepta /oauth/*, /api/* e também /, /index.html, /privacy.html,
+// /app.js e /styles.css (run_worker_first no wrangler.toml) para servir os assets
 // com headers de cache corretos: HTML sempre revalidado (nunca preso numa
 // versão antiga após deploy) e JS/CSS com ?v= imutáveis por um ano.
 //

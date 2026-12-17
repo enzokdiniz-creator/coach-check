@@ -11,7 +11,7 @@ compatibility_date = "2025-06-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/oauth/*", "/api/*", "/", "/index.html", "/app.js", "/styles.css"]
+run_worker_first = ["/oauth/*", "/api/*", "/", "/index.html", "/privacy.html", "/app.js", "/styles.css"]
 
 # Sessões, state do OAuth e caches. Troque pelo id real do namespace KV.
 [[kv_namespaces]]
